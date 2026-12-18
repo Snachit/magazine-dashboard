@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --color-frame: #e7e7e3;
+  --color-frame-2: #dcdcd7;
+  --color-sheet: #fbfbf9;
+  --color-ink: #141414;
+  --color-ink-2: #5c5c57;
+  --color-ink-3: #8a8a84;
+  --color-line: #e6e6e1;
+  --color-line-2: #d4d4ce;
+  --color-signal: #ff4d00;
+  --color-signal-ink: #c23a00;
+  --color-signal-soft: #fff1e9;
+  --color-good: #1d7048;
+
+  --font-sans: var(--font-host), ui-sans-serif, system-ui, sans-serif;
+  --font-dot: var(--font-doto), var(--font-host), monospace;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-frame);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-2) transparent;
+  }
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+  }
+}
